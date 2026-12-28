@@ -95,7 +95,8 @@ export default function Home() {
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
 
-  const [dayIndex, setDayIndex] = useState<number>(new Date().getDay());
+  const [dayIndex, setDayIndex] = useState<number>(1);
+  const [todayDayIndex, setTodayDayIndex] = useState<number>(1);
   const [clock, setClock] = useState("--:--:--");
   const [dateStr, setDateStr] = useState("");
   const [greeting, setGreeting] = useState("Welcome back, Zain Hissam!");
@@ -113,6 +114,9 @@ export default function Home() {
       const g = h < 12 ? "Good Morning" : h < 17 ? "Good Afternoon" : "Good Evening";
       setGreeting(`${g}, Zain Hissam!`);
     };
+    const currentDay = new Date().getDay();
+    setDayIndex(currentDay);
+    setTodayDayIndex(currentDay);
     updateTime();
     const timer = setInterval(updateTime, 1000);
     return () => clearInterval(timer);
@@ -234,7 +238,7 @@ export default function Home() {
   const totalClasses = courses.reduce((acc, c) => acc + c.total_classes, 0);
   const overallPct = totalClasses > 0 ? Math.round((totalAttended / totalClasses) * 100) : 0;
 
-  const todayClasses = TIMETABLE[new Date().getDay()]?.classes || [];
+  const todayClasses = TIMETABLE[todayDayIndex]?.classes || [];
   const scheduleSummary =
     todayClasses.length === 0 || todayClasses[0].type === "Off"
       ? "Weekend mode: Great time for DSA practice or side projects."
